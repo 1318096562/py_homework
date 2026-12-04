@@ -77,3 +77,10 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```powershell
 python -m pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 ```
+## 脚本用法
+
+```powershell
+python scripts/wordcount.py README.md -n 5   # 词频 Top5
+python scripts/file_stats.py .               # 目录统计
+python scripts/guess_number.py               # 猜数字
+```
