@@ -1,4 +1,4 @@
-# py_homework
+# py_homework (A)
 
 D1 环境练习：验证 Python 版本管理、venv 隔离与 pip 依赖导出。
 
