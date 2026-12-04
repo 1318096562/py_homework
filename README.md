@@ -60,6 +60,10 @@ py_homework/
 - 依赖变更后重新导出：`python -m pip freeze > requirements.txt`
 - 换电脑复现：按「初始化」四步执行即可。
 
+## 文档
+
+- [Git 速查卡](docs/git-cheatsheet.md)：日常命令、分支合并、冲突处理、报错对照
+
 ## 常见问题
 
 **激活报“禁止运行脚本”**
