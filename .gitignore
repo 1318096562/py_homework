@@ -17,6 +17,7 @@ htmlcov/
 # 环境变量与密钥（不要提交）
 .env
 .env.*
+!.env.example
 
 # 编辑器
 .vscode/
