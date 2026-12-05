@@ -37,6 +37,41 @@ py-homework guess
 .\.venv\Scripts\python.exe -m py_homework words README.md
 ```
 
+## 配置
+
+复制模板并修改（`.env` 已被 `.gitignore` 忽略）：
+
+```powershell
+Copy-Item .env.example .env
+```
+
+| 变量 | 默认值 | 说明 |
+|---|---|---|
+| `PYH_LOG_LEVEL` | `INFO` | DEBUG / INFO / WARNING / ERROR |
+| `PYH_LOG_FILE` | 空 | 设置后日志同时写入文件，1MB 轮转，保留 3 份 |
+| `PYH_DATA_DIR` | `.` | 数据目录 |
+
+优先级：命令行参数 > 环境变量 > `.env` > 代码默认值。
+
+## 日志
+
+```powershell
+py-homework stats .                          # 控制台 INFO
+py-homework -v words README.md               # 控制台 DEBUG
+py-homework --log-file logs/app.log stats .  # 同时写文件
+```
+
+日志格式：`时间 级别 logger名 | 消息`。
+
+## 退出码
+
+| 码 | 含义 |
+|---|---|
+| 0 | 成功 |
+| 1 | 未分类错误 |
+| 2 | 输入错误（文件/目录不存在） |
+| 3 | 配置错误 |
+
 ## 项目结构
 
 ```
@@ -45,12 +80,16 @@ py_homework/
 │  ├─ __init__.py      # 版本号
 │  ├─ __main__.py      # python -m py_homework
 │  ├─ cli.py           # argparse 子命令
+│  ├─ config.py        # pydantic-settings 配置
+│  ├─ logging_setup.py # 日志初始化
+│  ├─ exceptions.py    # 异常与退出码
 │  ├─ stats.py         # 词频、目录统计
 │  └─ games.py         # 猜数字
 ├─ tests/
 │  ├─ test_stats.py
 │  └─ test_cli.py
 ├─ docs/git-cheatsheet.md
+├─ .env.example
 ├─ pyproject.toml
 ├─ .pre-commit-config.yaml
 └─ README.md
