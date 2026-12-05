@@ -1,90 +1,90 @@
-<<<<<<< HEAD
-# py_homework (A)
-=======
-# py_homework (B)
->>>>>>> feature/readme-b
+# py-homework
 
-D1 环境练习：验证 Python 版本管理、venv 隔离与 pip 依赖导出。
+Python 练习工具集：词频统计、目录统计、猜数字。用标准 `src/` 布局组织，可安装为命令行工具。
 
 ## 环境
 
 | 项 | 版本 / 说明 |
 |---|---|
-| Python | 3.13.15（用 `py -3.13` 启动） |
-| 虚拟环境 | `.venv`（项目根目录） |
-| pip | 26.3（venv 内） |
-| requests | 2.34.2 |
-| 系统 | Windows 11 + PowerShell 5.1 |
+| Python | 3.13.15（`py -3.13`） |
+| 虚拟环境 | `.venv` |
+| 打包 | `pyproject.toml`（hatchling） |
+| 测试 / 检查 | pytest、ruff、pre-commit |
 
-## 初始化
+## 安装
 
 ```powershell
 cd D:\py_homework
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -e ".[dev]"
 ```
 
-## 验证
+`-e` 是开发模式：改代码立即生效，不用重装。
+
+## 用法
 
 ```powershell
-where.exe python          # 首行应为 D:\py_homework\.venv\Scripts\python.exe
-python --version          # Python 3.13.15
-python -m pip --version   # 路径应包含 .venv
-python -c "import requests; print(requests.__version__)"
+py-homework --version
+py-homework words README.md -n 5
+py-homework stats . -t 5
+py-homework guess
 ```
 
-预期最后一行输出：`2.34.2`
-
-隔离验证（应指向不同的 site-packages）：
+不激活环境也能跑：
 
 ```powershell
-python -c "import requests; print(requests.__file__)"
-# venv:   D:\py_homework\.venv\Lib\site-packages\requests\__init__.py
-# global: ...\Programs\Python\Python313\Lib\site-packages\requests\__init__.py
+.\.venv\Scripts\python.exe -m py_homework words README.md
 ```
 
-## 目录结构
+## 项目结构
 
 ```
 py_homework/
-├─ .venv/            # 虚拟环境，不提交到 Git
-├─ requirements.txt  # 依赖清单
-├─ .gitignore
+├─ src/py_homework/
+│  ├─ __init__.py      # 版本号
+│  ├─ __main__.py      # python -m py_homework
+│  ├─ cli.py           # argparse 子命令
+│  ├─ stats.py         # 词频、目录统计
+│  └─ games.py         # 猜数字
+├─ tests/
+│  ├─ test_stats.py
+│  └─ test_cli.py
+├─ docs/git-cheatsheet.md
+├─ pyproject.toml
+├─ .pre-commit-config.yaml
 └─ README.md
 ```
 
-## 说明
+**为什么用 `src/` 布局**：避免当前目录的 `py_homework` 被当成包导入，逼你用安装后的包，能提前发现打包问题。
 
-- `.venv/` 已加入 `.gitignore`，不提交。
-- 依赖变更后重新导出：`python -m pip freeze > requirements.txt`
-- 换电脑复现：按「初始化」四步执行即可。
+## 开发
+
+```powershell
+python -m pytest              # 跑测试
+python -m pytest --cov        # 带覆盖率
+python -m ruff check .        # 静态检查
+python -m ruff format .       # 格式化
+pre-commit install            # 提交前自动跑 ruff
+pre-commit run --all-files    # 手动全量跑
+```
 
 ## 文档
 
-- [Git 速查卡](docs/git-cheatsheet.md)：日常命令、分支合并、冲突处理、报错对照
+- [Git 速查卡](docs/git-cheatsheet.md)
 
 ## 常见问题
+
+**`py-homework` 找不到命令**
+
+确认已激活 `.venv`，或直接用 `python -m py_homework`。
+
+**改了代码但命令没变**
+
+确认安装时用了 `-e`（editable）；非 editable 安装需要重新 `pip install`。
 
 **激活报“禁止运行脚本”**
 
 ```powershell
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
-
-**装了包却 import 不到**
-
-先确认解释器：`where.exe python`，再看 `python -m pip list`。多半是激活了 A 环境、却用 B 解释器装包。
-
-**下载慢**
-
-```powershell
-python -m pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
-```
-## 脚本用法
-
-```powershell
-python scripts/wordcount.py README.md -n 5   # 词频 Top5
-python scripts/file_stats.py .               # 目录统计
-python scripts/guess_number.py               # 猜数字
 ```
